@@ -1,0 +1,35 @@
+---
+version: https://codecheck.org.uk/spec/config/1.0/
+
+paper:
+  title: "Integrating ERP and BIM for Transaction-Level Infrastructure Cost Control: Evidence Coverage and Rule Execution Under Equal Review Capacity"
+  authors:
+    - name: Ahmed Kandil
+      ORCID: 0009-0008-5669-137X
+  reference: https://doi.org/10.6084/m9.figshare.35085904
+
+manifest:
+  - file: mc_base.csv
+    comment: "Base Monte Carlo, 200 replicates x 4 review capacities (run_mc.py 200); source of Table 8"
+  - file: sens_mix.csv
+    comment: "Sensitivity sweep: share of field-dependent exceptions (run_sens.py)"
+  - file: sens_xwalk.csv
+    comment: "Sensitivity sweep: missing object-pay-item crosswalk links (run_sens.py)"
+  - file: sens_legit.csv
+    comment: "Sensitivity sweep: legitimate adjustments (run_sens.py)"
+  - file: sens_prev.csv
+    comment: "Sensitivity sweep: exception prevalence (run_sens.py)"
+  - file: sens_noise.csv
+    comment: "Sensitivity sweep: measurement noise and one-to-many matches (run_sens.py)"
+  - file: sens_lag.csv
+    comment: "Sensitivity sweep: field evidence posted after the invoice (run_sens.py)"
+  - file: sens_negctrl.csv
+    comment: "Negative control: only ERP-detectable exceptions, 100 replicates (run_negctrl.py)"
+  - file: base_lines.csv
+    comment: "Base ledger line counts (run_negctrl.py)"
+  - file: outputs/h2_gain_share.csv
+    comment: "H2 decomposition of the thread's gain over ERP by exception type (run_h2.py)"
+  - file: outputs/reach.csv
+    comment: "Unconstrained reach by architecture (run_h2.py / make_results.py)"
+  - file: outputs/results.json
+    comment: "Every number reported in the manuscript, 2,583 values (make_results.py)"
